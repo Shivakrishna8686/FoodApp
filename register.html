@@ -1,0 +1,585 @@
+<!doctype html>
+<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7" lang=""> <![endif]-->
+<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8" lang=""> <![endif]-->
+<!--[if IE 8]>         <html class="no-js lt-ie9" lang=""> <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang=""> <!--<![endif]-->
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+        <title>Register - Food and Restaurant Website</title>
+        <meta name="description" content="Create an account to order food 24/7 and reserve tables.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+        <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+        <link href="https://fonts.googleapis.com/css?family=Pacifico" rel="stylesheet" type="text/css">
+        <link rel="stylesheet" href="assets/css/font-awesome.min.css">
+
+        <!-- For Plugins external css -->
+        <link rel="stylesheet" href="assets/css/animate/animate.css" />
+        <link rel="stylesheet" href="assets/css/plugins.css" />
+
+        <!-- Theme custom css -->
+        <link rel="stylesheet" href="assets/css/style.css">
+
+        <!-- Theme Responsive css -->
+        <link rel="stylesheet" href="assets/css/responsive.css" />
+
+        <style>
+            /* Register Page Styles matching Food & Restaurant Bootstrap 3 Theme */
+            .auth_section {
+                background: linear-gradient(rgba(18, 16, 14, 0.84), rgba(18, 16, 14, 0.88)),
+                            url('assets/images/bannerbg.jpg') center center / cover no-repeat;
+                background-color: #1c1815;
+                padding: 165px 0 95px;
+                min-height: 85vh;
+                color: #ffffff;
+            }
+            .auth_card {
+                background: #ffffff;
+                color: #333333;
+                border-radius: 4px;
+                padding: 40px 38px;
+                box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45);
+                border-top: 4px solid #e7a331;
+            }
+            .auth_header {
+                text-align: center;
+                margin-bottom: 28px;
+            }
+            .auth_header h4 {
+                font-family: 'Pacifico', cursive;
+                color: #e7a331;
+                font-size: 26px;
+                margin-bottom: 6px;
+            }
+            .auth_header h3 {
+                font-size: 26px;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                color: #222222;
+                margin-top: 0;
+                margin-bottom: 8px;
+            }
+            .auth_header p {
+                color: #777777;
+                font-size: 14px;
+                margin-bottom: 0;
+            }
+            .auth_card .form-group label {
+                font-weight: 600;
+                color: #333333;
+                font-size: 13px;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+            }
+            .auth_card .input-group-addon {
+                background-color: #faf6ef;
+                border-color: #dddddd;
+                color: #e7a331;
+                min-width: 42px;
+            }
+            .auth_card .form-control {
+                height: 44px;
+                border-color: #dddddd;
+                box-shadow: none;
+                font-size: 14px;
+            }
+            .auth_card .form-control:focus {
+                border-color: #e7a331;
+                box-shadow: 0 0 0 2px rgba(231, 163, 49, 0.2);
+            }
+            .toggle_password_btn {
+                background-color: #faf6ef;
+                border: 1px solid #dddddd;
+                border-left: 0;
+                height: 44px;
+                color: #666666;
+            }
+            .toggle_password_btn:hover {
+                color: #e7a331;
+                background-color: #f4ede1;
+            }
+            .strength_meter {
+                height: 5px;
+                background-color: #eeeeee;
+                border-radius: 3px;
+                margin-top: 8px;
+                overflow: hidden;
+            }
+            .strength_bar {
+                height: 100%;
+                width: 0%;
+                transition: width 0.25s ease, background-color 0.25s ease;
+            }
+            .strength_text {
+                font-size: 12px;
+                color: #777777;
+                margin-top: 4px;
+                display: block;
+            }
+            .btn_auth_submit {
+                background-color: #e7a331;
+                border-color: #e7a331;
+                color: #ffffff;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                height: 46px;
+                font-size: 14px;
+                margin-top: 8px;
+                transition: all 0.25s ease;
+            }
+            .btn_auth_submit:hover,
+            .btn_auth_submit:focus {
+                background-color: #cf8d20;
+                border-color: #cf8d20;
+                color: #ffffff;
+            }
+            .auth_footer_link {
+                text-align: center;
+                margin-top: 22px;
+                padding-top: 18px;
+                border-top: 1px solid #eeeeee;
+                font-size: 14px;
+                color: #555555;
+            }
+            .auth_footer_link a,
+            .terms_check a {
+                color: #d48c1c;
+                font-weight: 600;
+            }
+            .field_error {
+                color: #d9534f;
+                font-size: 12px;
+                margin-top: 5px;
+                display: none;
+            }
+            .has-error .field_error {
+                display: block;
+            }
+            @media (max-width: 767px) {
+                .auth_section {
+                    padding: 135px 0 60px;
+                }
+                .auth_card {
+                    padding: 28px 20px;
+                }
+            }
+        </style>
+
+        <script src="assets/js/vendor/modernizr-2.8.3-respond-1.4.2.min.js"></script>
+    </head>
+    <body>
+        <!--[if lt IE 8]>
+            <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve your experience.</p>
+        <![endif]-->
+        <div class="preloader"><div class="loaded">&nbsp;</div></div>
+
+        <!-- Header Section (Matches index.html) -->
+        <header id="home" class="navbar-fixed-top">
+            <div class="header_top_menu clearfix">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-5 col-md-offset-3 col-sm-12 text-right">
+                            <div class="call_us_text">
+                                <a href="index.html"><i class="fa fa-clock-o"></i> Order Foods 24/7</a>
+                                <a href="tel:06198765432"><i class="fa fa-phone"></i> 061 9876 5432</a>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 col-sm-12">
+                            <div class="head_top_social text-right">
+                                <a href="#"><i class="fa fa-facebook"></i></a>
+                                <a href="#"><i class="fa fa-google-plus"></i></a>
+                                <a href="#"><i class="fa fa-twitter"></i></a>
+                                <a href="#"><i class="fa fa-linkedin"></i></a>
+                                <a href="#"><i class="fa fa-pinterest-p"></i></a>
+                                <a href="#"><i class="fa fa-youtube"></i></a>
+                                <a href="#"><i class="fa fa-phone"></i></a>
+                                <a href="#"><i class="fa fa-camera"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="main_menu_bg">
+                <div class="container">
+                    <div class="row">
+                        <nav class="navbar navbar-default">
+                            <div class="container-fluid">
+                                <div class="navbar-header">
+                                    <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-expanded="false">
+                                        <span class="sr-only">Toggle navigation</span>
+                                        <span class="icon-bar"></span>
+                                        <span class="icon-bar"></span>
+                                        <span class="icon-bar"></span>
+                                    </button>
+                                    <a class="navbar-brand our_logo" href="index.html"><img src="assets/images/logo.png" alt="Restaurant Logo" /></a>
+                                </div>
+
+                                <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+                                    <ul class="nav navbar-nav navbar-right">
+                                        <li><a href="index.html#slider">Home</a></li>
+                                        <li><a href="index.html#abouts">Menu</a></li>
+                                        <li><a href="index.html#features">Features</a></li>
+                                        <li><a href="index.html#portfolio">Delivery</a></li>
+                                        <li><a href="index.html#ourPakeg">News</a></li>
+                                        <li><a href="login.html">Login</a></li>
+                                        <li class="active"><a href="register.html" class="booking">Register</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Register Section -->
+        <section class="auth_section">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-8 col-md-offset-2 col-sm-10 col-sm-offset-1">
+                        <div class="auth_card wow fadeInUp" data-wow-duration="0.8s">
+                            <div class="auth_header">
+                                <h4>Join Our Table</h4>
+                                <h3>Create An Account</h3>
+                                <p>Register now for 24/7 doorstep delivery, special recipes &amp; instant table booking</p>
+                            </div>
+
+                            <div id="registerAlert" class="alert" style="display: none;" role="alert"></div>
+
+                            <form id="registerForm" action="#" method="post" novalidate>
+                                <div class="row">
+                                    <div class="col-sm-6">
+                                        <div class="form-group" id="nameGroup">
+                                            <label for="fullName">Full Name</label>
+                                            <div class="input-group">
+                                                <span class="input-group-addon"><i class="fa fa-user"></i></span>
+                                                <input type="text" class="form-control" id="fullName" name="full_name" placeholder="Enter your full name" required>
+                                            </div>
+                                            <span class="field_error">Please enter your full name (at least 2 characters).</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-6">
+                                        <div class="form-group" id="phoneGroup">
+                                            <label for="phoneNumber">Phone Number</label>
+                                            <div class="input-group">
+                                                <span class="input-group-addon"><i class="fa fa-phone"></i></span>
+                                                <input type="tel" class="form-control" id="phoneNumber" name="phone" placeholder="e.g. 9876543210" required>
+                                            </div>
+                                            <span class="field_error">Enter a valid 10-digit mobile number.</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-sm-7">
+                                        <div class="form-group" id="regEmailGroup">
+                                            <label for="regEmail">Email Address</label>
+                                            <div class="input-group">
+                                                <span class="input-group-addon"><i class="fa fa-envelope"></i></span>
+                                                <input type="email" class="form-control" id="regEmail" name="email" placeholder="you@example.com" required>
+                                            </div>
+                                            <span class="field_error">Please enter a valid email address.</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-5">
+                                        <div class="form-group">
+                                            <label for="foodPreference">Food Preference</label>
+                                            <div class="input-group">
+                                                <span class="input-group-addon"><i class="fa fa-cutlery"></i></span>
+                                                <select class="form-control" id="foodPreference" name="preference">
+                                                    <option value="Vegetarian">Pure Vegetarian</option>
+                                                    <option value="All">All Cuisines</option>
+                                                    <option value="Vegan">Vegan</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-sm-6">
+                                        <div class="form-group" id="regPassGroup">
+                                            <label for="regPassword">Password</label>
+                                            <div class="input-group">
+                                                <span class="input-group-addon"><i class="fa fa-lock"></i></span>
+                                                <input type="password" class="form-control" id="regPassword" name="password" placeholder="Min. 6 characters" required>
+                                                <span class="input-group-btn">
+                                                    <button class="btn toggle_password_btn" type="button" data-target="regPassword" aria-label="Show password">
+                                                        <i class="fa fa-eye"></i>
+                                                    </button>
+                                                </span>
+                                            </div>
+                                            <div class="strength_meter">
+                                                <div class="strength_bar" id="strengthBar"></div>
+                                            </div>
+                                            <span class="strength_text" id="strengthText">Password strength: Enter at least 6 characters</span>
+                                            <span class="field_error">Password must be at least 6 characters long.</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-6">
+                                        <div class="form-group" id="confirmPassGroup">
+                                            <label for="confirmPassword">Confirm Password</label>
+                                            <div class="input-group">
+                                                <span class="input-group-addon"><i class="fa fa-check"></i></span>
+                                                <input type="password" class="form-control" id="confirmPassword" name="confirm_password" placeholder="Re-enter password" required>
+                                                <span class="input-group-btn">
+                                                    <button class="btn toggle_password_btn" type="button" data-target="confirmPassword" aria-label="Show confirm password">
+                                                        <i class="fa fa-eye"></i>
+                                                    </button>
+                                                </span>
+                                            </div>
+                                            <span class="field_error">Passwords do not match.</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group" id="termsGroup">
+                                    <div class="checkbox terms_check">
+                                        <label>
+                                            <input type="checkbox" id="agreeTerms" required> I agree to the <a href="#">Terms &amp; Conditions</a> and <a href="#">Privacy Policy</a>.
+                                        </label>
+                                    </div>
+                                    <span class="field_error">You must agree to the terms before registering.</span>
+                                </div>
+
+                                <button type="submit" class="btn btn_auth_submit btn-block" id="registerSubmitBtn">
+                                    <i class="fa fa-user-plus"></i> Create Account
+                                </button>
+                            </form>
+
+                            <div class="auth_footer_link">
+                                Already have an account? <a href="login.html">Sign In Here</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer Widget Section (Matches index.html) -->
+        <section id="footer_widget" class="footer_widget">
+            <div class="container">
+                <div class="row">
+                    <div class="footer_widget_content text-center">
+                        <div class="col-md-4">
+                            <div class="single_widget wow fadeIn" data-wow-duration="2s">
+                                <h3>Take it easy with location</h3>
+                                <div class="single_widget_info">
+                                    <p>112-Legere ancillae vix ne.
+                                        <span>Te elit putent propriae eum,</span>
+                                        <span>aliquip nominati</span>
+                                        <span class="phone_email">phone: 00 000 000</span>
+                                        <span>Email: support@templatemela.com</span>
+                                    </p>
+                                </div>
+                                <div class="footer_socail_icon">
+                                    <a href="#"><i class="fa fa-facebook"></i></a>
+                                    <a href="#"><i class="fa fa-google-plus"></i></a>
+                                    <a href="#"><i class="fa fa-twitter"></i></a>
+                                    <a href="#"><i class="fa fa-linkedin"></i></a>
+                                    <a href="#"><i class="fa fa-pinterest-p"></i></a>
+                                    <a href="#"><i class="fa fa-youtube"></i></a>
+                                    <a href="#"><i class="fa fa-phone"></i></a>
+                                    <a href="#"><i class="fa fa-camera"></i></a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="single_widget wow fadeIn" data-wow-duration="4s">
+                                <h3>Opening Hours</h3>
+                                <div class="single_widget_info">
+                                    <p><span class="date_day">Monday To Friday</span>
+                                        <span>8:00am to 10:00pm(Breakfast)</span>
+                                        <span>11:00am to 10:00pm(Lunch/Diner)</span>
+
+                                        <span class="date_day">Saturday &amp; Sunday</span>
+                                        <span>10:00am to 11:00pm(Brunch)</span>
+                                        <span>11:00am to 12:00pm(Lunch/Dinner)</span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="single_widget wow fadeIn" data-wow-duration="5s">
+                                <h3>Quick Links</h3>
+                                <div class="single_widget_info">
+                                    <p>
+                                        <span><a href="index.html" style="color: inherit;">Home</a></span>
+                                        <span><a href="index.html#abouts" style="color: inherit;">Our Menu</a></span>
+                                        <span><a href="login.html" style="color: inherit;">Member Login</a></span>
+                                        <span><a href="register.html" style="color: inherit;">Create Account</a></span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer (Matches index.html) -->
+        <footer id="footer" class="footer">
+            <div class="container text-center">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="copyright wow zoomIn" data-wow-duration="3s">
+                            <p>Made with <i class="fa fa-heart"></i> by <a href="http://bootstrapthemes.co">Bootstrap Themes</a> 2016. All Rights Reserved</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <div class="scrollup">
+            <a href="#"><i class="fa fa-chevron-up"></i></a>
+        </div>
+
+        <script src="assets/js/vendor/jquery-1.11.2.min.js"></script>
+        <script src="assets/js/vendor/bootstrap.min.js"></script>
+        <script src="assets/js/jquery-easing/jquery.easing.1.3.js"></script>
+        <script src="assets/js/wow/wow.min.js"></script>
+        <script src="assets/js/plugins.js"></script>
+        <script src="assets/js/main.js"></script>
+
+        <script>
+            (function () {
+                var registerForm = document.getElementById('registerForm');
+                var fullNameInput = document.getElementById('fullName');
+                var phoneInput = document.getElementById('phoneNumber');
+                var emailInput = document.getElementById('regEmail');
+                var passwordInput = document.getElementById('regPassword');
+                var confirmInput = document.getElementById('confirmPassword');
+                var termsInput = document.getElementById('agreeTerms');
+                var strengthBar = document.getElementById('strengthBar');
+                var strengthText = document.getElementById('strengthText');
+                var registerAlert = document.getElementById('registerAlert');
+
+                // Toggle password visibility for both password inputs
+                var toggleBtns = document.querySelectorAll('.toggle_password_btn');
+                for (var i = 0; i < toggleBtns.length; i++) {
+                    toggleBtns[i].addEventListener('click', function () {
+                        var targetInput = document.getElementById(this.getAttribute('data-target'));
+                        var icon = this.querySelector('i');
+                        if (targetInput.type === 'password') {
+                            targetInput.type = 'text';
+                            icon.className = 'fa fa-eye-slash';
+                        } else {
+                            targetInput.type = 'password';
+                            icon.className = 'fa fa-eye';
+                        }
+                    });
+                }
+
+                // Live password strength indicator
+                passwordInput.addEventListener('input', function () {
+                    var val = this.value;
+                    var score = 0;
+                    if (val.length >= 6) score++;
+                    if (val.length >= 10) score++;
+                    if (/[A-Z]/.test(val) && /[0-9]/.test(val)) score++;
+                    if (/[^A-Za-z0-9]/.test(val)) score++;
+
+                    var widths = ['0%', '25%', '50%', '75%', '100%'];
+                    var colors = ['#eeeeee', '#d9534f', '#f0ad4e', '#5bc0de', '#5cb85c'];
+                    var labels = [
+                        'Password strength: Enter at least 6 characters',
+                        'Password strength: Weak',
+                        'Password strength: Fair',
+                        'Password strength: Good',
+                        'Password strength: Strong'
+                    ];
+
+                    strengthBar.style.width = widths[score];
+                    strengthBar.style.backgroundColor = colors[score];
+                    strengthText.textContent = labels[score];
+                });
+
+                registerForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    var valid = true;
+
+                    var groups = ['nameGroup', 'phoneGroup', 'regEmailGroup', 'regPassGroup', 'confirmPassGroup', 'termsGroup'];
+                    for (var g = 0; g < groups.length; g++) {
+                        document.getElementById(groups[g]).classList.remove('has-error');
+                    }
+                    registerAlert.style.display = 'none';
+
+                    var fullName = fullNameInput.value.trim();
+                    var phone = phoneInput.value.replace(/[\s-]/g, '');
+                    var email = emailInput.value.trim();
+                    var password = passwordInput.value;
+                    var confirmPass = confirmInput.value;
+
+                    if (fullName.length < 2) {
+                        document.getElementById('nameGroup').classList.add('has-error');
+                        valid = false;
+                    }
+
+                    if (!/^\+?[0-9]{10,13}$/.test(phone)) {
+                        document.getElementById('phoneGroup').classList.add('has-error');
+                        valid = false;
+                    }
+
+                    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                        document.getElementById('regEmailGroup').classList.add('has-error');
+                        valid = false;
+                    }
+
+                    if (password.length < 6) {
+                        document.getElementById('regPassGroup').classList.add('has-error');
+                        valid = false;
+                    }
+
+                    if (password !== confirmPass || confirmPass === '') {
+                        document.getElementById('confirmPassGroup').classList.add('has-error');
+                        valid = false;
+                    }
+
+                    if (!termsInput.checked) {
+                        document.getElementById('termsGroup').classList.add('has-error');
+                        valid = false;
+                    }
+
+                    if (!valid) {
+                        return;
+                    }
+
+                    // Store demo account locally so login.html recognizes it immediately
+                    var userRecord = {
+                        fullName: fullName,
+                        phone: phone,
+                        email: email,
+                        preference: document.getElementById('foodPreference').value,
+                        password: password
+                    };
+                    localStorage.setItem('restaurantUser', JSON.stringify(userRecord));
+
+                    var submitBtn = document.getElementById('registerSubmitBtn');
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Creating Account...';
+
+                    setTimeout(function () {
+                        registerAlert.className = 'alert alert-success';
+                        registerAlert.innerHTML = '<i class="fa fa-check-circle"></i> Account created for <strong>' + fullName + '</strong>! Redirecting to login...';
+                        registerAlert.style.display = 'block';
+
+                        setTimeout(function () {
+                            window.location.href = 'login.html';
+                        }, 1300);
+                    }, 700);
+                });
+            })();
+        </script>
+    </body>
+</html>
