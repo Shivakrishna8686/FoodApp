@@ -26,7 +26,7 @@
         <link rel="stylesheet" href="assets/css/responsive.css" />
 
         <style>
-            /* Register Page Styles matching Food & Restaurant Bootstrap 3 Theme */
+            /* Register Page Styles with Table-Formatted Form */
             .auth_section {
                 background: linear-gradient(rgba(18, 16, 14, 0.84), rgba(18, 16, 14, 0.88)),
                             url('assets/images/bannerbg.jpg') center center / cover no-repeat;
@@ -39,13 +39,13 @@
                 background: #ffffff;
                 color: #333333;
                 border-radius: 4px;
-                padding: 40px 38px;
+                padding: 38px 36px;
                 box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45);
                 border-top: 4px solid #e7a331;
             }
             .auth_header {
                 text-align: center;
-                margin-bottom: 28px;
+                margin-bottom: 24px;
             }
             .auth_header h4 {
                 font-family: 'Pacifico', cursive;
@@ -67,34 +67,79 @@
                 font-size: 14px;
                 margin-bottom: 0;
             }
-            .auth_card .form-group label {
-                font-weight: 600;
-                color: #333333;
-                font-size: 13px;
-                text-transform: uppercase;
-                letter-spacing: 0.5px;
+
+            /* Structured Form Table */
+            .auth_form_table {
+                width: 100%;
+                margin-bottom: 18px;
+                border: 1px solid #eadfce;
+                border-collapse: separate;
+                border-spacing: 0;
+                border-radius: 4px;
+                overflow: hidden;
             }
-            .auth_card .input-group-addon {
+            .auth_form_table > tbody > tr > th,
+            .auth_form_table > tbody > tr > td {
+                padding: 13px 16px;
+                vertical-align: middle;
+                border-top: 1px solid #efe7da;
+            }
+            .auth_form_table > tbody > tr:first-child > th,
+            .auth_form_table > tbody > tr:first-child > td {
+                border-top: 0;
+            }
+            .auth_form_table > tbody > tr > th {
+                width: 32%;
+                background-color: #faf6ef;
+                color: #3a3126;
+                font-size: 13px;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.4px;
+                border-right: 1px solid #efe7da;
+            }
+            .auth_form_table > tbody > tr > th label {
+                margin: 0;
+                font-weight: 700;
+                display: block;
+            }
+            .auth_form_table > tbody > tr > th .req_star {
+                color: #d9534f;
+                margin-left: 2px;
+            }
+            .auth_form_table > tbody > tr > td {
+                width: 68%;
+                background-color: #ffffff;
+            }
+            .auth_form_table .input-group-addon {
                 background-color: #faf6ef;
                 border-color: #dddddd;
                 color: #e7a331;
-                min-width: 42px;
+                min-width: 40px;
             }
-            .auth_card .form-control {
-                height: 44px;
+            .auth_form_table .form-control {
+                height: 42px;
                 border-color: #dddddd;
                 box-shadow: none;
                 font-size: 14px;
             }
-            .auth_card .form-control:focus {
+            .auth_form_table .form-control:focus {
                 border-color: #e7a331;
                 box-shadow: 0 0 0 2px rgba(231, 163, 49, 0.2);
+            }
+            .auth_form_table .table_terms_cell {
+                background-color: #faf6ef;
+                text-align: left;
+            }
+            .auth_form_table .table_submit_cell {
+                background-color: #ffffff;
+                padding: 16px;
             }
             .toggle_password_btn {
                 background-color: #faf6ef;
                 border: 1px solid #dddddd;
                 border-left: 0;
-                height: 44px;
+                height: 42px;
                 color: #666666;
             }
             .toggle_password_btn:hover {
@@ -128,7 +173,6 @@
                 letter-spacing: 1px;
                 height: 46px;
                 font-size: 14px;
-                margin-top: 8px;
                 transition: all 0.25s ease;
             }
             .btn_auth_submit:hover,
@@ -139,8 +183,8 @@
             }
             .auth_footer_link {
                 text-align: center;
-                margin-top: 22px;
-                padding-top: 18px;
+                margin-top: 18px;
+                padding-top: 16px;
                 border-top: 1px solid #eeeeee;
                 font-size: 14px;
                 color: #555555;
@@ -149,6 +193,9 @@
             .terms_check a {
                 color: #d48c1c;
                 font-weight: 600;
+            }
+            .terms_check {
+                margin: 0;
             }
             .field_error {
                 color: #d9534f;
@@ -159,12 +206,28 @@
             .has-error .field_error {
                 display: block;
             }
-            @media (max-width: 767px) {
+
+            /* Stack table cells neatly on small screens */
+            @media (max-width: 640px) {
                 .auth_section {
                     padding: 135px 0 60px;
                 }
                 .auth_card {
-                    padding: 28px 20px;
+                    padding: 26px 18px;
+                }
+                .auth_form_table > tbody > tr > th,
+                .auth_form_table > tbody > tr > td {
+                    display: block;
+                    width: 100%;
+                }
+                .auth_form_table > tbody > tr > th {
+                    border-right: 0;
+                    border-bottom: 0;
+                    padding-bottom: 6px;
+                }
+                .auth_form_table > tbody > tr > td {
+                    border-top: 0;
+                    padding-top: 6px;
                 }
             }
         </style>
@@ -247,113 +310,129 @@
                             <div class="auth_header">
                                 <h4>Join Our Table</h4>
                                 <h3>Create An Account</h3>
-                                <p>Register now for 24/7 doorstep delivery, special recipes &amp; instant table booking</p>
+                                <p>Fill in the details below for 24/7 doorstep delivery &amp; table reservations</p>
                             </div>
 
                             <div id="registerAlert" class="alert" style="display: none;" role="alert"></div>
 
                             <form id="registerForm" action="#" method="post" novalidate>
-                                <div class="row">
-                                    <div class="col-sm-6">
-                                        <div class="form-group" id="nameGroup">
-                                            <label for="fullName">Full Name</label>
-                                            <div class="input-group">
-                                                <span class="input-group-addon"><i class="fa fa-user"></i></span>
-                                                <input type="text" class="form-control" id="fullName" name="full_name" placeholder="Enter your full name" required>
-                                            </div>
-                                            <span class="field_error">Please enter your full name (at least 2 characters).</span>
-                                        </div>
-                                    </div>
+                                <table class="table auth_form_table">
+                                    <tbody>
+                                        <tr id="nameGroup">
+                                            <th>
+                                                <label for="fullName">Full Name <span class="req_star">*</span></label>
+                                            </th>
+                                            <td>
+                                                <div class="input-group">
+                                                    <span class="input-group-addon"><i class="fa fa-user"></i></span>
+                                                    <input type="text" class="form-control" id="fullName" name="full_name" placeholder="Enter your full name" required>
+                                                </div>
+                                                <span class="field_error">Please enter your full name (at least 2 characters).</span>
+                                            </td>
+                                        </tr>
 
-                                    <div class="col-sm-6">
-                                        <div class="form-group" id="phoneGroup">
-                                            <label for="phoneNumber">Phone Number</label>
-                                            <div class="input-group">
-                                                <span class="input-group-addon"><i class="fa fa-phone"></i></span>
-                                                <input type="tel" class="form-control" id="phoneNumber" name="phone" placeholder="e.g. 9876543210" required>
-                                            </div>
-                                            <span class="field_error">Enter a valid 10-digit mobile number.</span>
-                                        </div>
-                                    </div>
-                                </div>
+                                        <tr id="phoneGroup">
+                                            <th>
+                                                <label for="phoneNumber">Phone Number <span class="req_star">*</span></label>
+                                            </th>
+                                            <td>
+                                                <div class="input-group">
+                                                    <span class="input-group-addon"><i class="fa fa-phone"></i></span>
+                                                    <input type="tel" class="form-control" id="phoneNumber" name="phone" placeholder="e.g. 9876543210" required>
+                                                </div>
+                                                <span class="field_error">Enter a valid 10-digit mobile number.</span>
+                                            </td>
+                                        </tr>
 
-                                <div class="row">
-                                    <div class="col-sm-7">
-                                        <div class="form-group" id="regEmailGroup">
-                                            <label for="regEmail">Email Address</label>
-                                            <div class="input-group">
-                                                <span class="input-group-addon"><i class="fa fa-envelope"></i></span>
-                                                <input type="email" class="form-control" id="regEmail" name="email" placeholder="you@example.com" required>
-                                            </div>
-                                            <span class="field_error">Please enter a valid email address.</span>
-                                        </div>
-                                    </div>
+                                        <tr id="regEmailGroup">
+                                            <th>
+                                                <label for="regEmail">Email Address <span class="req_star">*</span></label>
+                                            </th>
+                                            <td>
+                                                <div class="input-group">
+                                                    <span class="input-group-addon"><i class="fa fa-envelope"></i></span>
+                                                    <input type="email" class="form-control" id="regEmail" name="email" placeholder="you@example.com" required>
+                                                </div>
+                                                <span class="field_error">Please enter a valid email address.</span>
+                                            </td>
+                                        </tr>
 
-                                    <div class="col-sm-5">
-                                        <div class="form-group">
-                                            <label for="foodPreference">Food Preference</label>
-                                            <div class="input-group">
-                                                <span class="input-group-addon"><i class="fa fa-cutlery"></i></span>
-                                                <select class="form-control" id="foodPreference" name="preference">
-                                                    <option value="Vegetarian">Pure Vegetarian</option>
-                                                    <option value="All">All Cuisines</option>
-                                                    <option value="Vegan">Vegan</option>
-                                                </select>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
+                                        <tr>
+                                            <th>
+                                                <label for="foodPreference">Food Preference</label>
+                                            </th>
+                                            <td>
+                                                <div class="input-group">
+                                                    <span class="input-group-addon"><i class="fa fa-cutlery"></i></span>
+                                                    <select class="form-control" id="foodPreference" name="preference">
+                                                        <option value="Vegetarian">Pure Vegetarian</option>
+                                                        <option value="All">All Cuisines</option>
+                                                        <option value="Vegan">Vegan</option>
+                                                    </select>
+                                                </div>
+                                            </td>
+                                        </tr>
 
-                                <div class="row">
-                                    <div class="col-sm-6">
-                                        <div class="form-group" id="regPassGroup">
-                                            <label for="regPassword">Password</label>
-                                            <div class="input-group">
-                                                <span class="input-group-addon"><i class="fa fa-lock"></i></span>
-                                                <input type="password" class="form-control" id="regPassword" name="password" placeholder="Min. 6 characters" required>
-                                                <span class="input-group-btn">
-                                                    <button class="btn toggle_password_btn" type="button" data-target="regPassword" aria-label="Show password">
-                                                        <i class="fa fa-eye"></i>
-                                                    </button>
-                                                </span>
-                                            </div>
-                                            <div class="strength_meter">
-                                                <div class="strength_bar" id="strengthBar"></div>
-                                            </div>
-                                            <span class="strength_text" id="strengthText">Password strength: Enter at least 6 characters</span>
-                                            <span class="field_error">Password must be at least 6 characters long.</span>
-                                        </div>
-                                    </div>
+                                        <tr id="regPassGroup">
+                                            <th>
+                                                <label for="regPassword">Password <span class="req_star">*</span></label>
+                                            </th>
+                                            <td>
+                                                <div class="input-group">
+                                                    <span class="input-group-addon"><i class="fa fa-lock"></i></span>
+                                                    <input type="password" class="form-control" id="regPassword" name="password" placeholder="Min. 6 characters" required>
+                                                    <span class="input-group-btn">
+                                                        <button class="btn toggle_password_btn" type="button" data-target="regPassword" aria-label="Show password">
+                                                            <i class="fa fa-eye"></i>
+                                                        </button>
+                                                    </span>
+                                                </div>
+                                                <div class="strength_meter">
+                                                    <div class="strength_bar" id="strengthBar"></div>
+                                                </div>
+                                                <span class="strength_text" id="strengthText">Password strength: Enter at least 6 characters</span>
+                                                <span class="field_error">Password must be at least 6 characters long.</span>
+                                            </td>
+                                        </tr>
 
-                                    <div class="col-sm-6">
-                                        <div class="form-group" id="confirmPassGroup">
-                                            <label for="confirmPassword">Confirm Password</label>
-                                            <div class="input-group">
-                                                <span class="input-group-addon"><i class="fa fa-check"></i></span>
-                                                <input type="password" class="form-control" id="confirmPassword" name="confirm_password" placeholder="Re-enter password" required>
-                                                <span class="input-group-btn">
-                                                    <button class="btn toggle_password_btn" type="button" data-target="confirmPassword" aria-label="Show confirm password">
-                                                        <i class="fa fa-eye"></i>
-                                                    </button>
-                                                </span>
-                                            </div>
-                                            <span class="field_error">Passwords do not match.</span>
-                                        </div>
-                                    </div>
-                                </div>
+                                        <tr id="confirmPassGroup">
+                                            <th>
+                                                <label for="confirmPassword">Confirm Password <span class="req_star">*</span></label>
+                                            </th>
+                                            <td>
+                                                <div class="input-group">
+                                                    <span class="input-group-addon"><i class="fa fa-check"></i></span>
+                                                    <input type="password" class="form-control" id="confirmPassword" name="confirm_password" placeholder="Re-enter password" required>
+                                                    <span class="input-group-btn">
+                                                        <button class="btn toggle_password_btn" type="button" data-target="confirmPassword" aria-label="Show confirm password">
+                                                            <i class="fa fa-eye"></i>
+                                                        </button>
+                                                    </span>
+                                                </div>
+                                                <span class="field_error">Passwords do not match.</span>
+                                            </td>
+                                        </tr>
 
-                                <div class="form-group" id="termsGroup">
-                                    <div class="checkbox terms_check">
-                                        <label>
-                                            <input type="checkbox" id="agreeTerms" required> I agree to the <a href="#">Terms &amp; Conditions</a> and <a href="#">Privacy Policy</a>.
-                                        </label>
-                                    </div>
-                                    <span class="field_error">You must agree to the terms before registering.</span>
-                                </div>
+                                        <tr id="termsGroup">
+                                            <td colspan="2" class="table_terms_cell">
+                                                <div class="checkbox terms_check">
+                                                    <label>
+                                                        <input type="checkbox" id="agreeTerms" required> I agree to the <a href="#">Terms &amp; Conditions</a> and <a href="#">Privacy Policy</a>.
+                                                    </label>
+                                                </div>
+                                                <span class="field_error">You must agree to the terms before registering.</span>
+                                            </td>
+                                        </tr>
 
-                                <button type="submit" class="btn btn_auth_submit btn-block" id="registerSubmitBtn">
-                                    <i class="fa fa-user-plus"></i> Create Account
-                                </button>
+                                        <tr>
+                                            <td colspan="2" class="table_submit_cell">
+                                                <button type="submit" class="btn btn_auth_submit btn-block" id="registerSubmitBtn">
+                                                    <i class="fa fa-user-plus"></i> Create Account
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
                             </form>
 
                             <div class="auth_footer_link">
@@ -399,11 +478,11 @@
                                 <h3>Opening Hours</h3>
                                 <div class="single_widget_info">
                                     <p><span class="date_day">Monday To Friday</span>
-                                        <span>8:00am to 10:00am(Breakfast)</span>
+                                        <span>8:00am to 10:00pm(Breakfast)</span>
                                         <span>11:00am to 10:00pm(Lunch/Diner)</span>
 
                                         <span class="date_day">Saturday &amp; Sunday</span>
-                                        <span>10:00am to 11:00am(Brunch)</span>
+                                        <span>10:00am to 11:00pm(Brunch)</span>
                                         <span>11:00am to 12:00pm(Lunch/Dinner)</span>
                                     </p>
                                 </div>
